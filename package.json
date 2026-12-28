@@ -1,0 +1,27 @@
+{
+  "name": "@mohmad-dev/arabic-amount-words-js",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript library for Arabic number words and tafqeet (تفقيط): write invoice/cheque amounts in Arabic words for EGP, SAR, AED and USD.",
+  "license": "MIT",
+  "author": { "name": "Mohamed Ahmed Marai Omar", "url": "https://github.com/mohmad-dev" },
+  "homepage": "https://github.com/mohmad-dev/arabic-amount-words-js#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/mohmad-dev/arabic-amount-words-js.git" },
+  "bugs": { "url": "https://github.com/mohmad-dev/arabic-amount-words-js/issues" },
+  "keywords": ["arabic","tafqeet","تفقيط","number-to-words","amount-in-words","invoice","cheque","egp","sar","aed","arabic-numbers","i18n","rtl","typescript","zero-dependencies","esm","commonjs"],
+  "type": "commonjs",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": { ".": { "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" }, "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" } }, "./package.json": "./package.json" },
+  "files": ["dist","README.md","CHANGELOG.md","LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node -e \"const fs=require('fs');fs.writeFileSync('dist/esm/package.json',JSON.stringify({type:'module'})+'\\n');fs.writeFileSync('dist/cjs/package.json',JSON.stringify({type:'commonjs'})+'\\n')\"",
+    "test": "npm run build && node --test",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": { "typescript": "^5.7.0" }
+}
