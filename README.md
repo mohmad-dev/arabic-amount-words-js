@@ -20,13 +20,16 @@ amountToArabicWords("100.50", "EGP", { only: true });
 amountToArabicWords("3.03", "SAR");
 // "ثلاثة ريالات سعودية وثلاث هللات"
 
+amountToArabicWords("3.03", "QAR");
+// "ثلاثة ريالات قطرية وثلاثة دراهم"
+
 numberToArabicWords(215);                    // "مائتان وخمسة عشر"
 numberToArabicWords("١٢٣٤");                  // Arabic-Indic digits accepted
 numberToArabicWords(3, { gender: "feminine" }); // "ثلاث"
 ```
 
-Currencies: EGP (جنيه/قرش), SAR (ريال/هللة), AED (درهم/فلس), USD
-(دولار/سنت). Amounts are parsed exactly from decimal strings (no float
+Currencies: EGP (جنيه/قرش), SAR (ريال/هللة), QAR (ريال/درهم),
+AED (درهم/فلس), USD (دولار/سنت). Amounts are parsed exactly from decimal strings (no float
 rounding), at most 2 fraction digits. Node ≥ 18 and browsers, ESM +
 CommonJS, full TypeScript types, no runtime dependencies.
 
@@ -35,7 +38,7 @@ CommonJS, full TypeScript types, no runtime dependencies.
 | Function | Description |
 | --- | --- |
 | `numberToArabicWords(value, options?)` | Non-negative integer (`number` \| `bigint` \| digit string, Arabic-Indic digits accepted) to Arabic cardinal words, up to 999,999,999,999,999. `options.gender`: `"masculine"` (default) or `"feminine"`. |
-| `amountToArabicWords(amount, currency?, options?)` | Tafqeet for an exact decimal string (at most 2 fraction digits). `currency`: `"EGP"` (default), `"SAR"`, `"AED"`, `"USD"`. `options.only: true` wraps the result as `فقط … لا غير`. |
+| `amountToArabicWords(amount, currency?, options?)` | Tafqeet for an exact decimal string (at most 2 fraction digits). `currency`: `"EGP"` (default), `"SAR"`, `"QAR"`, `"AED"`, `"USD"`. `options.only: true` wraps the result as `فقط … لا غير`. |
 
 ```js
 const { amountToArabicWords } = require("@mohmad-dev/arabic-amount-words-js");
@@ -47,7 +50,7 @@ amountToArabicWords("2500", "EGP", { only: true });
 
 - Non-negative amounts only; no ordinals (الأول، الثاني) and no fractions
   beyond 2 decimal places.
-- Currencies: EGP, SAR, AED, USD. For formatting/parsing amounts as digits,
+- Currencies: EGP, SAR, QAR, AED, USD. For formatting/parsing amounts as digits,
   see `@mohmad-dev/arabic-money-js`.
 
 ## Development

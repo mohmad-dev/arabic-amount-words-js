@@ -4,7 +4,7 @@
  */
 
 export type ArabicGender = "masculine" | "feminine";
-export type TafqeetCurrency = "EGP" | "SAR" | "AED" | "USD";
+export type TafqeetCurrency = "EGP" | "SAR" | "QAR" | "AED" | "USD";
 
 export interface NumberWordsOptions {
   /** Grammatical gender of the counted noun. Default "masculine". */
@@ -104,6 +104,7 @@ interface CurrencyForms {
 const CURRENCIES: Record<TafqeetCurrency, CurrencyForms> = {
   EGP: { major: ["جنيه مصري", "جنيهان مصريان", "جنيهات مصرية", "جنيهًا مصريًا"], minor: ["قرش", "قرشان", "قروش", "قرشًا"], majorGender: "masculine", minorGender: "masculine" },
   SAR: { major: ["ريال سعودي", "ريالان سعوديان", "ريالات سعودية", "ريالًا سعوديًا"], minor: ["هللة", "هللتان", "هللات", "هللة"], majorGender: "masculine", minorGender: "feminine" },
+  QAR: { major: ["ريال قطري", "ريالان قطريان", "ريالات قطرية", "ريالًا قطريًا"], minor: ["درهم", "درهمان", "دراهم", "درهمًا"], majorGender: "masculine", minorGender: "masculine" },
   AED: { major: ["درهم إماراتي", "درهمان إماراتيان", "دراهم إماراتية", "درهمًا إماراتيًا"], minor: ["فلس", "فلسان", "فلوس", "فلسًا"], majorGender: "masculine", minorGender: "masculine" },
   USD: { major: ["دولار أمريكي", "دولاران أمريكيان", "دولارات أمريكية", "دولارًا أمريكيًا"], minor: ["سنت", "سنتان", "سنتات", "سنتًا"], majorGender: "masculine", minorGender: "masculine" },
 };
