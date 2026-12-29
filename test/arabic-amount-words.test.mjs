@@ -36,6 +36,18 @@ test("tafqeet SAR/AED/USD", () => {
   assert.equal(amountToArabicWords("2.02", "USD"), "دولاران أمريكيان وسنتان");
 });
 
+test("tafqeet QAR uses masculine riyals and dirhams", () => {
+  assert.equal(amountToArabicWords("1", "QAR"), "ريال قطري");
+  assert.equal(amountToArabicWords("2", "QAR"), "ريالان قطريان");
+  assert.equal(amountToArabicWords("3", "QAR"), "ثلاثة ريالات قطرية");
+  assert.equal(amountToArabicWords("10", "QAR"), "عشرة ريالات قطرية");
+  assert.equal(amountToArabicWords("11", "QAR"), "أحد عشر ريالًا قطريًا");
+  assert.equal(amountToArabicWords("0.01", "QAR"), "درهم");
+  assert.equal(amountToArabicWords("0.02", "QAR"), "درهمان");
+  assert.equal(amountToArabicWords("٣٫٠٣", "QAR"), "ثلاثة ريالات قطرية وثلاثة دراهم");
+  assert.equal(amountToArabicWords("1.50", "QAR"), "ريال قطري وخمسون درهمًا");
+});
+
 test("rejects bad input", () => {
   assert.throws(() => numberToArabicWords(-1), /safe integer|negative/);
   assert.throws(() => numberToArabicWords("12.5"), TypeError);
