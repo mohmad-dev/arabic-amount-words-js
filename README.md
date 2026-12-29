@@ -1,5 +1,7 @@
 # arabic-amount-words-js
 
+[![npm version](https://img.shields.io/npm/v/%40mohmad-dev%2Farabic-amount-words-js)](https://www.npmjs.com/package/@mohmad-dev/arabic-amount-words-js) [![npm downloads](https://img.shields.io/npm/dm/%40mohmad-dev%2Farabic-amount-words-js)](https://www.npmjs.com/package/@mohmad-dev/arabic-amount-words-js) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Zero-dependency TypeScript library for **Arabic number words and tafqeet
 (تفقيط)** — writing invoice/cheque amounts in Arabic words, the way Egyptian
 and Gulf accounting systems print them.
@@ -62,6 +64,19 @@ npm run typecheck
 ```
 
 No runtime dependencies; the only dev dependency is TypeScript.
+
+## Real-world integration: printed invoice / cheque
+
+```ts
+import { amountToArabicWords } from "@mohmad-dev/arabic-amount-words-js";
+
+// The tafqeet line Egyptian/Gulf accounting systems print on invoices:
+amountToArabicWords("1234.56", "EGP", { only: true });
+// "فقط ألف ومائتان وأربعة وثلاثون جنيه مصري وستة وخمسون قرشًا لا غير"
+```
+
+Pair with `@mohmad-dev/arabic-money-js` for the numeric amount and this
+package for the words — the standard invoice layout.
 
 ## Related packages
 
