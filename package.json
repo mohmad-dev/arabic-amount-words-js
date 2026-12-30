@@ -1,6 +1,6 @@
 {
   "name": "@mohmad-dev/arabic-amount-words-js",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency TypeScript library for Arabic number words and tafqeet (تفقيط): write invoice/cheque amounts in Arabic words for EGP, SAR, QAR, AED and USD.",
   "license": "MIT",
   "author": {
